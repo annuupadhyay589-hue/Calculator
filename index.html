@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>CALCULATOR</title>
+  <style>
+  html,body
+  {
+    height:100vh;
+    width:100%;
+    background: white;
+    display:flex;
+    margin:0;
+    position:fixed;
+    }
+  .box{
+  margin:0;
+  }
+  .inp{
+    height:40vh;
+    width:492px;
+    filter:contrast(80%);
+    background:white;
+    border:none;
+    font-size:60px;
+    text-align:right;
+    padding-right:10px;
+    cursor:pointer;
+    box-shadow:0 0 10px black;
+    }
+  .inp::placeholder{
+    color:black;
+    
+    text-align:right; }
+    
+    .btn{
+      margin:27px;
+      border-radius:25%;
+      width:66px;
+      font:bold;
+      padding:20px;
+      border:none;
+      background:transparent;
+      font-size:35px;
+      
+      color:black;
+    }
+    #equal{
+      background:red;
+      color:white;
+    }
+    #exbtn{
+      color:green;
+      
+    }
+  
+    
+    
+  </style>
+</head>
+<body>
+  <div class = "cal">
+    <div class ="box">
+      <input type ="text" placeholder="0" class="inp" readonly="">
+    
+
+  <button class="btn" id="exbtn">AC</button>
+  <button class="btn" id="exbtn">%</button>
+  <button class="btn" id="exbtn">⌫</button>
+  <button class="btn" id="exbtn">/</button>
+
+  <button class="btn">7</button>
+  <button class="btn">8</button>
+  <button class="btn">9</button>
+  <button class="btn" id="exbtn">×</button>
+
+  <button class="btn">4</button>
+  <button class="btn">5</button>
+  <button class="btn">6</button>
+  <button class="btn" id="exbtn">+</button>
+
+  <button class="btn">1</button>
+  <button class="btn">2</button>
+  <button class="btn">3</button>
+  <button class="btn" id="exbtn">-</button>
+
+  <button class="btn">0</button>
+  <button class="btn">00</button>
+  <button class="btn">.</button>
+  <button class="btn" id="equal">=</button>
+  </div>
+  </div>
+  <script>
+  const input = document.querySelector(".inp");
+  const buttons = document.querySelectorAll(".btn");
+
+  let expression = "";
+
+  buttons.forEach(button => {
+    button.addEventListener("click", () => {
+      let value = button.innerText;
+
+      // AC
+      if (value === "AC") {
+        expression = "";
+        input.value = "0";
+        return;
+      }
+
+      // DEL
+      if (value === "DEL") {
+        expression = expression.slice(0, -1);
+        input.value = expression || "0";
+        return;
+      }
+
+      // =
+      if (value === "=") {
+        try {
+          expression = expression
+            .replace("×", "*")
+            .replace("÷", "/");
+          input.value = eval(expression);
+          expression = input.value;
+        } catch {
+          input.value = "Error";
+          expression = "";
+        }
+        return;
+      }
+
+      // %
+      if (value === "%") {
+        expression = expression + "/100";
+        input.value = expression;
+        return;
+      }
+
+      // Operators replace
+      if (value === "×") value = "×";
+      if (value === "÷") value = "÷";
+
+      expression += value;
+      input.value = expression;
+    });
+  });
+</script>
+  
+</body>
+</html>
